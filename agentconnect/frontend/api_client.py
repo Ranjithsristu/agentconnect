@@ -3,7 +3,20 @@ import os
 
 import requests
 
-BASE_URL = os.getenv("AGENTCONNECT_API", "http://localhost:8000")
+def get_base_url():
+    default_url = os.getenv(
+        "AGENTCONNECT_API",
+        "http://localhost:8000"
+    )
+
+    try:
+        import streamlit as st
+        return st.secrets.get("AGENTCONNECT_API", default_url)
+    except Exception:
+        return default_url
+
+
+BASE_URL = get_base_url()
 
 
 class ApiError(Exception):
